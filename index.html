@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сюрприз</title>
+    <title>Видео</title>
     <style>
         body, html {
             margin: 0;
@@ -14,37 +14,35 @@
             font-family: Arial, sans-serif;
         }
 
-        /* Экран, который видит пользователь изначально */
+        /* Экран с кнопкой (полностью непрозрачный) */
         #start-screen {
             position: absolute;
-            z-index: 10; /* Поверх всего */
+            z-index: 10;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             display: flex;
-            flex-direction: column; /* Чтобы можно было добавить текст над кнопкой */
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            /* Делаем фон полностью непрозрачным (сплошной черный) */
-            background-color: #000; 
-            /* Если хотите картинку на фоне вместо черного цвета, используйте это: */
-            /* background-image: url('ссылка_на_картинку.jpg'); background-size: cover; */
+            background-color: #111; /* Темно-серый фон */
         }
 
         #start-button {
             padding: 15px 40px;
-            font-size: 24px;
+            font-size: 20px;
             cursor: pointer;
-            background-color: #ff0050; /* Цвет как у OnlyFans */
+            background-color: #cc0000; /* Красный цвет как у YouTube */
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 5px;
             font-weight: bold;
-            transition: transform 0.1s;
+            transition: background-color 0.2s, transform 0.1s;
         }
         
         #start-button:hover {
+            background-color: #ff0000;
             transform: scale(1.05);
         }
 
@@ -56,19 +54,18 @@
             width: 100%;
             height: 100%;
             border: none;
-            display: none; /* Скрываем iframe до клика */
+            display: none; /* Скрыт до клика */
         }
     </style>
 </head>
 <body>
     <!-- Экран с кнопкой -->
     <div id="start-screen">
-        <!-- Можно добавить текст над кнопкой, чтобы было похоже на реальный сайт -->
-        <h2 style="color: white; margin-bottom: 20px;">Для просмотра контента подтвердите, что вам есть 18 лет</h2>
-        <button id="start-button">Войти в OnlyFans</button>
+        <h2 style="color: white; margin-bottom: 20px;">Нажмите, чтобы начать просмотр</h2>
+        <button id="start-button">▶ Воспроизвести видео</button>
     </div>
 
-    <!-- Пустой iframe, который мы наполним после клика -->
+    <!-- Пустой iframe, который загрузится после клика -->
     <iframe 
         id="youtube-player"
         src="" 
@@ -89,8 +86,8 @@
             // 2. Показываем iframe
             playerIframe.style.display = 'block';
 
-            // 3. Подставляем ссылку на видео с параметром autoplay=1
-            // Звук будет работать сразу, потому что переход был по клику пользователя!
+            // 3. Загружаем видео со звуком
+            // Ссылка dQw4w9WgXcQ - это тот самый рикролл
             playerIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1";
         });
     </script>
