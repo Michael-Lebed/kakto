@@ -11,29 +11,44 @@
             height: 100%;
             overflow: hidden;
             background-color: #000;
+            font-family: Arial, sans-serif;
         }
+
+        /* Экран, который видит пользователь изначально */
         #start-screen {
             position: absolute;
-            z-index: 10;
+            z-index: 10; /* Поверх всего */
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             display: flex;
+            flex-direction: column; /* Чтобы можно было добавить текст над кнопкой */
             justify-content: center;
             align-items: center;
-            background-color: rgba(0, 0, 0, 0.8);
+            /* Делаем фон полностью непрозрачным (сплошной черный) */
+            background-color: #000; 
+            /* Если хотите картинку на фоне вместо черного цвета, используйте это: */
+            /* background-image: url('ссылка_на_картинку.jpg'); background-size: cover; */
         }
+
         #start-button {
-            padding: 20px 40px;
+            padding: 15px 40px;
             font-size: 24px;
             cursor: pointer;
-            background-color: #ff0000;
+            background-color: #ff0050; /* Цвет как у OnlyFans */
             color: white;
             border: none;
             border-radius: 8px;
             font-weight: bold;
+            transition: transform 0.1s;
         }
+        
+        #start-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Плеер изначально скрыт */
         iframe {
             position: absolute;
             top: 0;
@@ -41,19 +56,22 @@
             width: 100%;
             height: 100%;
             border: none;
+            display: none; /* Скрываем iframe до клика */
         }
     </style>
 </head>
 <body>
-    <!-- Экран с кнопкой, который виден изначально -->
+    <!-- Экран с кнопкой -->
     <div id="start-screen">
-        <button id="start-button">Нажми на меня</button>
+        <!-- Можно добавить текст над кнопкой, чтобы было похоже на реальный сайт -->
+        <h2 style="color: white; margin-bottom: 20px;">Для просмотра контента подтвердите, что вам есть 18 лет</h2>
+        <button id="start-button">Войти в OnlyFans</button>
     </div>
 
-    <!-- Плеер скрыт за кнопкой -->
+    <!-- Пустой iframe, который мы наполним после клика -->
     <iframe 
         id="youtube-player"
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&mute=0&playsinline=1&enablejsapi=1" 
+        src="" 
         title="YouTube video player" 
         frameborder="0" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
@@ -68,11 +86,12 @@
             // 1. Скрываем экран с кнопкой
             startScreen.style.display = 'none';
 
-            // 2. Отправляем в плеер команду "играть" (теперь это разрешено, т.к. был клик)
-            playerIframe.contentWindow.postMessage(
-                '{"event":"command","func":"playVideo","args":""}', 
-                '*'
-            );
+            // 2. Показываем iframe
+            playerIframe.style.display = 'block';
+
+            // 3. Подставляем ссылку на видео с параметром autoplay=1
+            // Звук будет работать сразу, потому что переход был по клику пользователя!
+            playerIframe.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&playsinline=1";
         });
     </script>
 </body>
