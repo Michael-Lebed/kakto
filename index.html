@@ -5,13 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Сюрприз</title>
     <style>
-        /* Делаем так, чтобы видео занимало весь экран */
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
-            overflow: hidden; /* Убираем полосы прокрутки */
+            overflow: hidden;
             background-color: #000;
+        }
+        #start-screen {
+            position: absolute;
+            z-index: 10;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        #start-button {
+            padding: 20px 40px;
+            font-size: 24px;
+            cursor: pointer;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
         }
         iframe {
             position: absolute;
@@ -24,13 +45,35 @@
     </style>
 </head>
 <body>
-    <!-- Код iframe с необходимыми параметрами -->
+    <!-- Экран с кнопкой, который виден изначально -->
+    <div id="start-screen">
+        <button id="start-button">Нажми на меня</button>
+    </div>
+
+    <!-- Плеер скрыт за кнопкой -->
     <iframe 
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&playsinline=1" 
+        id="youtube-player"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=0&mute=0&playsinline=1&enablejsapi=1" 
         title="YouTube video player" 
         frameborder="0" 
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
         allowfullscreen>
     </iframe>
+
+    <script>
+        document.getElementById('start-button').addEventListener('click', function() {
+            var playerIframe = document.getElementById('youtube-player');
+            var startScreen = document.getElementById('start-screen');
+
+            // 1. Скрываем экран с кнопкой
+            startScreen.style.display = 'none';
+
+            // 2. Отправляем в плеер команду "играть" (теперь это разрешено, т.к. был клик)
+            playerIframe.contentWindow.postMessage(
+                '{"event":"command","func":"playVideo","args":""}', 
+                '*'
+            );
+        });
+    </script>
 </body>
 </html>
